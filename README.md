@@ -6,3 +6,6 @@ How to running Metsys TBC
 - Install Extension App Script
 - Make code.gs and index.html
 - Use the code that attached here
+
+Next features update
+- Short answer
