@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  >
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --background: #f3f6fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #dce3ee;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+    }
+
+    .center-page {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .app-mark {
+      display: inline-flex;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .login-card h1 {
+      margin-bottom: 9px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .description {
+      margin-bottom: 26px;
+      color: var(--muted);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+    }
+
+    .helper-text {
+      margin: 9px 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .message-error {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .message-success {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      transition: 0.15s ease;
+    }
+
+    .primary-button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .primary-button:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .secondary-button:hover {
+      background: #f8fafc;
+    }
+
+    .danger-button {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .full-button {
+      width: 100%;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .exam-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .exam-header-inner {
+      display: flex;
+      width: min(1180px, calc(100% - 32px));
+      min-height: 76px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .exam-title {
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .participant-info {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .timer-box {
+      flex-shrink: 0;
+      min-width: 118px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      text-align: center;
+    }
+
+    .timer-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .timer-value {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-warning {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .timer-danger {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #e2e8f0;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .exam-layout {
+      display: grid;
+      width: min(1180px, calc(100% - 32px));
+      margin: 28px auto;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 22px;
+    }
+
+    .question-card,
+    .navigator-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .question-card {
+      min-height: 520px;
+      padding: 28px;
+    }
+
+    .question-meta {
+      display: flex;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .point-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 700;
+    }
+
+    .question-text {
+      margin-bottom: 20px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .question-image-wrap {
+      margin: 0 0 22px;
+      text-align: center;
+    }
+
+    .question-image {
+      max-width: 100%;
+      max-height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      min-height: 54px;
+      padding: 13px 15px;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: 0.15s ease;
+    }
+
+    .option-item:hover {
+      border-color: #93b4fa;
+      background: #f8fbff;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.09);
+    }
+.option-content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-text {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.option-image-wrap {
+  display: flex;
+  width: 100%;
+  min-height: 80px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.option-image {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+.option-image-loading {
+  padding: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.option-image-error {
+  padding: 15px;
+  color: var(--danger);
+  font-size: 12px;
+  text-align: center;
+}
+    .option-item input {
+      margin-top: 4px;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #eef2f7;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .navigation-actions {
+      display: flex;
+      margin-top: 28px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .navigator-card {
+      position: sticky;
+      top: 104px;
+      align-self: start;
+      padding: 20px;
+    }
+
+    .navigator-card h3 {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .answer-summary {
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .number-grid {
+      display: grid;
+      margin-bottom: 20px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .number-button {
+      display: flex;
+      aspect-ratio: 1;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .number-button.answered {
+      border-color: var(--success);
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .number-button.current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .result-card {
+      width: 100%;
+      max-width: 720px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .result-icon {
+      display: inline-flex;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .result-grid {
+      display: grid;
+      margin-top: 25px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      text-align: left;
+    }
+
+    .result-item {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #f8fafc;
+    }
+
+    .result-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .result-value {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(3px);
+    }
+
+    .loading-box {
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .spinner {
+      width: 35px;
+      height: 35px;
+      margin: 0 auto 12px;
+      border: 4px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .navigator-card {
+        position: static;
+        order: 2;
+      }
+
+      .number-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .option-image {
+        max-height: 190px;
+      }
+
+      .center-page {
+        padding: 14px;
+      }
+
+      .login-card,
+      .result-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+      }
+
+      .exam-header-inner {
+        width: calc(100% - 22px);
+        min-height: 72px;
+      }
+
+      .exam-title {
+        max-width: 210px;
+        overflow: hidden;
+        font-size: 15px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .timer-box {
+        min-width: 96px;
+        padding: 9px;
+      }
+
+      .timer-value {
+        font-size: 17px;
+      }
+
+      .exam-layout {
+        width: calc(100% - 20px);
+        margin: 16px auto;
+      }
+
+      .question-card {
+        min-height: 430px;
+        padding: 20px 16px;
+      }
+
+      .question-text {
+        font-size: 17px;
+      }
+
+      .number-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .navigation-actions {
+        gap: 8px;
+      }
+
+      .navigation-actions button {
+        flex: 1;
+        padding: 10px;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app-shell">
+    <!-- LOGIN -->
+    <section id="loginPage" class="center-page">
+      <div class="login-card">
+        <div class="app-mark">CBT</div>
+
+        <h1 id="publicTitle">Memuat ujian...</h1>
+        <p id="publicDescription" class="description">
+          Mohon tunggu sebentar.
+        </p>
+
+        <form id="loginForm">
+          <label for="participantName" class="field-label">
+            Nama Peserta
+          </label>
+
+          <input
+            id="participantName"
+            class="text-input"
+            type="text"
+            autocomplete="name"
+            placeholder="Ketik nama sesuai data peserta"
+            required
+          >
+
+          <p class="helper-text">
+            Pastikan penulisan nama sesuai dengan data yang telah didaftarkan.
+          </p>
+
+          <div id="loginMessage" class="hidden"></div>
+
+          <button
+            id="loginButton"
+            class="primary-button full-button"
+            type="submit"
+          >
+            Mulai Ujian
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- EXAM -->
+    <section id="examPage" class="hidden">
+      <header class="exam-header">
+        <div class="exam-header-inner">
+          <div>
+            <h2 id="examTitle" class="exam-title">CBT Online</h2>
+            <div id="participantInfo" class="participant-info"></div>
+          </div>
+
+          <div id="timerBox" class="timer-box">
+            <span class="timer-label">Sisa waktu</span>
+            <span id="timerValue" class="timer-value">00:00:00</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="exam-layout">
+        <article class="question-card">
+          <div class="question-meta">
+            <span id="questionCounter">Soal 1 dari 1</span>
+            <span id="pointBadge" class="point-badge">1 poin</span>
+          </div>
+
+          <div id="questionText" class="question-text"></div>
+
+          <div id="questionImageWrap" class="question-image-wrap hidden">
+            <img
+              id="questionImage"
+              class="question-image"
+              alt="Gambar soal"
+            >
+          </div>
+
+          <div id="optionsList" class="options-list"></div>
+
+          <div class="navigation-actions">
+            <button
+              id="previousButton"
+              class="secondary-button"
+              type="button"
+            >
+              ← Sebelumnya
+            </button>
+
+            <button
+              id="nextButton"
+              class="primary-button"
+              type="button"
+            >
+              Selanjutnya →
+            </button>
+          </div>
+        </article>
+
+        <aside class="navigator-card">
+          <h3>Navigasi Soal</h3>
+
+          <div id="answerSummary" class="answer-summary">
+            Dijawab 0 dari 0 soal
+          </div>
+
+          <div id="numberGrid" class="number-grid"></div>
+
+          <button
+            id="submitButton"
+            class="danger-button full-button"
+            type="button"
+          >
+            Selesai dan Kirim
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultPage" class="center-page hidden">
+      <div class="result-card">
+        <div class="result-icon">✓</div>
+
+        <h1 id="resultHeading">Jawaban Berhasil Dikirim</h1>
+
+        <p id="resultMessage" class="description">
+          Hasil ujian Anda telah tersimpan.
+        </p>
+
+        <div id="resultDetails" class="result-grid hidden">
+          <div class="result-item">
+            <span class="result-label">Jawaban benar</span>
+            <span id="resultCorrect" class="result-value">0</span>
+          </div>
+
+          <div class="result-item">
+            <span class="result-label">Jawaban salah</span>
+            <span id="resultIncorrect" class="result-value">0</span>
+          </div>
+
+          <div class="result-item">
+            <span class="result-label">Tidak dijawab</span>
+            <span id="resultUnanswered" class="result-value">0</span>
+          </div>
+
+          <div class="result-item">
+            <span class="result-label">Skor</span>
+            <span id="resultScore" class="result-value">0/0</span>
+          </div>
+
+          <div class="result-item">
+            <span class="result-label">Nilai</span>
+            <span id="resultGrade" class="result-value">0</span>
+          </div>
+
+          <div class="result-item">
+            <span class="result-label">Durasi</span>
+            <span id="resultDuration" class="result-value">00:00:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOADING -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loadingText">Memproses...</div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const state = {
+      exam: null,
+      currentIndex: 0,
+      answers: {},
+      timerId: null,
+      deadline: null,
+      submitting: false
+    };
+
+    const elements = {};
+
+    document.addEventListener('DOMContentLoaded', initializeApplication);
+
+    function initializeApplication() {
+      cacheElements();
+      bindEvents();
+      loadPublicConfig();
+    }
+
+    function cacheElements() {
+      [
+        'loginPage',
+        'examPage',
+        'resultPage',
+        'publicTitle',
+        'publicDescription',
+        'loginForm',
+        'participantName',
+        'loginMessage',
+        'loginButton',
+        'examTitle',
+        'participantInfo',
+        'timerBox',
+        'timerValue',
+        'progressFill',
+        'questionCounter',
+        'pointBadge',
+        'questionText',
+        'questionImageWrap',
+        'questionImage',
+        'optionsList',
+        'previousButton',
+        'nextButton',
+        'answerSummary',
+        'numberGrid',
+        'submitButton',
+        'resultHeading',
+        'resultMessage',
+        'resultDetails',
+        'resultCorrect',
+        'resultIncorrect',
+        'resultUnanswered',
+        'resultScore',
+        'resultGrade',
+        'resultDuration',
+        'loadingOverlay',
+        'loadingText'
+      ].forEach(function (id) {
+        elements[id] = document.getElementById(id);
+      });
+    }
+
+    function bindEvents() {
+      elements.loginForm.addEventListener('submit', handleLogin);
+      elements.previousButton.addEventListener('click', goToPrevious);
+      elements.nextButton.addEventListener('click', goToNext);
+      elements.submitButton.addEventListener('click', requestSubmit);
+
+      window.addEventListener('beforeunload', function (event) {
+        if (state.exam && !state.submitting) {
+          event.preventDefault();
+          event.returnValue = '';
+        }
+      });
+    }
+
+    function loadPublicConfig() {
+      showLoading('Memuat informasi ujian...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          hideLoading();
+
+          if (!response || !response.success) {
+            showLoginMessage(
+              response && response.message
+                ? response.message
+                : 'Gagal memuat informasi ujian.',
+              'error'
+            );
+            return;
+          }
+
+          elements.publicTitle.textContent = response.config.title;
+          elements.publicDescription.textContent = response.config.description;
+          elements.participantName.focus();
+        })
+        .withFailureHandler(function (error) {
+          hideLoading();
+          showLoginMessage(getErrorMessage(error), 'error');
+        })
+        .getPublicConfig();
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+
+      const participantName = elements.participantName.value.trim();
+
+      if (!participantName) {
+        showLoginMessage('Nama peserta wajib diisi.', 'error');
+        elements.participantName.focus();
+        return;
+      }
+
+      hideLoginMessage();
+      elements.loginButton.disabled = true;
+      showLoading('Memvalidasi nama peserta...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          elements.loginButton.disabled = false;
+          hideLoading();
+
+          if (!response || !response.success) {
+            showLoginMessage(
+              response && response.message
+                ? response.message
+                : 'Nama tidak dapat divalidasi.',
+              'error'
+            );
+            return;
+          }
+
+          beginExam(response.exam);
+        })
+        .withFailureHandler(function (error) {
+          elements.loginButton.disabled = false;
+          hideLoading();
+          showLoginMessage(getErrorMessage(error), 'error');
+        })
+        .loginParticipant(participantName);
+    }
+
+    function beginExam(exam) {
+      state.exam = exam;
+      state.currentIndex = 0;
+      state.answers = loadSavedAnswers(exam.sessionId);
+      state.submitting = false;
+
+      elements.examTitle.textContent = exam.title;
+      elements.participantInfo.textContent =
+        exam.participantName + ' • ' + exam.username;
+
+      showPage('exam');
+      createNumberGrid();
+      renderQuestion();
+      startTimer();
+    }
+
+    function renderQuestion() {
+      if (!state.exam || !state.exam.questions.length) {
+        return;
+      }
+
+      const question = state.exam.questions[state.currentIndex];
+      const total = state.exam.questions.length;
+      const selectedOptionId = state.answers[question.id] || '';
+
+      elements.questionCounter.textContent =
+        'Soal ' + (state.currentIndex + 1) + ' dari ' + total;
+
+      elements.pointBadge.textContent =
+        question.point + ' poin';
+
+      elements.questionText.textContent = question.text || '';
+
+      renderImage(question.imageUrl);
+      renderOptions(question, selectedOptionId);
+
+      elements.previousButton.disabled = state.currentIndex === 0;
+
+      elements.nextButton.textContent =
+        state.currentIndex === total - 1
+          ? 'Ke Nomor Pertama'
+          : 'Selanjutnya →';
+
+      updateNavigator();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderImage(imageUrl) {
+      elements.questionImage.removeAttribute('src');
+      elements.questionImageWrap.classList.add('hidden');
+
+      if (!imageUrl) {
+        return;
+      }
+
+      const requestedUrl = imageUrl;
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          const currentQuestion =
+            state.exam && state.exam.questions[state.currentIndex];
+
+          if (
+            !currentQuestion ||
+            currentQuestion.imageUrl !== requestedUrl
+          ) {
+            return;
+          }
+
+          if (
+            !response ||
+            !response.success ||
+            !response.imageData
+          ) {
+            console.warn(
+              response && response.message
+                ? response.message
+                : 'Gambar soal gagal dimuat.'
+            );
+            return;
+          }
+
+          elements.questionImage.src = response.imageData;
+          elements.questionImage.alt = 'Gambar soal';
+          elements.questionImageWrap.classList.remove('hidden');
+
+          elements.questionImage.onerror = function () {
+            elements.questionImageWrap.classList.add('hidden');
+          };
+        })
+        .withFailureHandler(function (error) {
+          elements.questionImageWrap.classList.add('hidden');
+          console.error('Gambar soal gagal dimuat:', error);
+        })
+        .getQuestionImage(imageUrl);
+    }
+
+    function renderOptions(question, selectedOptionId) {
+      elements.optionsList.innerHTML = '';
+
+      question.options.forEach(function (option, index) {
+        const label = document.createElement('label');
+        label.className =
+          'option-item' +
+          (selectedOptionId === option.id ? ' selected' : '');
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.value = option.id;
+        input.checked = selectedOptionId === option.id;
+
+        input.addEventListener('change', function () {
+          state.answers[question.id] = option.id;
+          saveAnswers();
+
+          Array.from(
+            elements.optionsList.querySelectorAll('.option-item')
+          ).forEach(function (item) {
+            item.classList.remove('selected');
+          });
+
+          label.classList.add('selected');
+          updateNavigator();
+          updateProgress();
+        });
+
+        const letter = document.createElement('span');
+        letter.className = 'option-letter';
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const content = document.createElement('div');
+        content.className = 'option-content';
+
+        if (option.text) {
+          const text = document.createElement('div');
+          text.className = 'option-text';
+          text.textContent = option.text;
+          content.appendChild(text);
+        }
+
+        if (option.imageUrl) {
+          const imageWrap = document.createElement('div');
+          imageWrap.className = 'option-image-wrap';
+
+          const loadingText = document.createElement('div');
+          loadingText.className = 'option-image-loading';
+          loadingText.textContent = 'Memuat gambar pilihan...';
+
+          imageWrap.appendChild(loadingText);
+          content.appendChild(imageWrap);
+
+          loadOptionImage(
+            option.imageUrl,
+            imageWrap,
+            question.id
+          );
+        }
+
+        label.appendChild(input);
+        label.appendChild(letter);
+        label.appendChild(content);
+
+        elements.optionsList.appendChild(label);
+      });
+    }
+
+    function loadOptionImage(imageUrl, imageWrap, questionId) {
+      google.script.run
+        .withSuccessHandler(function (response) {
+          const currentQuestion =
+            state.exam && state.exam.questions[state.currentIndex];
+
+          if (
+            !currentQuestion ||
+            currentQuestion.id !== questionId
+          ) {
+            return;
+          }
+
+          imageWrap.innerHTML = '';
+
+          if (
+            !response ||
+            !response.success ||
+            !response.imageData
+          ) {
+            showOptionImageError(
+              imageWrap,
+              'Gambar pilihan gagal dimuat.'
+            );
+            return;
+          }
+
+          const image = document.createElement('img');
+          image.className = 'option-image';
+          image.alt = 'Gambar pilihan jawaban';
+          image.src = response.imageData;
+
+          image.onerror = function () {
+            showOptionImageError(
+              imageWrap,
+              'Gambar pilihan tidak dapat ditampilkan.'
+            );
+          };
+
+          imageWrap.appendChild(image);
+        })
+        .withFailureHandler(function (error) {
+          showOptionImageError(
+            imageWrap,
+            'Gambar pilihan gagal dimuat.'
+          );
+          console.error('Gambar opsi gagal dimuat:', error);
+        })
+        .getQuestionImage(imageUrl);
+    }
+
+    function showOptionImageError(imageWrap, message) {
+      imageWrap.innerHTML = '';
+
+      const errorText = document.createElement('div');
+      errorText.className = 'option-image-error';
+      errorText.textContent = message;
+
+      imageWrap.appendChild(errorText);
+    }
+
+    function createNumberGrid() {
+      elements.numberGrid.innerHTML = '';
+
+      state.exam.questions.forEach(function (_, index) {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'number-button';
+        button.textContent = String(index + 1);
+        button.dataset.index = String(index);
+
+        button.addEventListener('click', function () {
+          state.currentIndex = index;
+          renderQuestion();
+        });
+
+        elements.numberGrid.appendChild(button);
+      });
+    }
+
+    function updateNavigator() {
+      if (!state.exam) {
+        return;
+      }
+
+      const answeredCount = countAnswered();
+
+      elements.answerSummary.textContent =
+        'Dijawab ' +
+        answeredCount +
+        ' dari ' +
+        state.exam.questions.length +
+        ' soal';
+
+      const buttons =
+        elements.numberGrid.querySelectorAll('.number-button');
+
+      buttons.forEach(function (button, index) {
+        const question = state.exam.questions[index];
+
+        button.classList.toggle(
+          'answered',
+          Boolean(state.answers[question.id])
+        );
+
+        button.classList.toggle(
+          'current',
+          index === state.currentIndex
+        );
+      });
+    }
+
+    function updateProgress() {
+      if (!state.exam || !state.exam.questions.length) {
+        return;
+      }
+
+      const percentage =
+        (countAnswered() / state.exam.questions.length) * 100;
+
+      elements.progressFill.style.width = percentage + '%';
+    }
+
+    function countAnswered() {
+      if (!state.exam) {
+        return 0;
+      }
+
+      return state.exam.questions.reduce(function (total, question) {
+        return total + (state.answers[question.id] ? 1 : 0);
+      }, 0);
+    }
+
+    function goToPrevious() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function goToNext() {
+      const total = state.exam.questions.length;
+
+      if (state.currentIndex < total - 1) {
+        state.currentIndex += 1;
+      } else {
+        state.currentIndex = 0;
+      }
+
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+
+      const savedDeadline = getSavedDeadline(state.exam.sessionId);
+
+      state.deadline =
+        savedDeadline ||
+        Date.now() + Number(state.exam.durationMinutes) * 60 * 1000;
+
+      saveDeadline(state.exam.sessionId, state.deadline);
+      updateTimer();
+
+      state.timerId = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      const remainingMilliseconds = state.deadline - Date.now();
+      const remainingSeconds = Math.max(
+        0,
+        Math.ceil(remainingMilliseconds / 1000)
+      );
+
+      elements.timerValue.textContent =
+        formatDuration(remainingSeconds);
+
+      elements.timerBox.classList.toggle(
+        'timer-warning',
+        remainingSeconds <= 600 && remainingSeconds > 60
+      );
+
+      elements.timerBox.classList.toggle(
+        'timer-danger',
+        remainingSeconds <= 60
+      );
+
+      if (remainingSeconds <= 0) {
+        clearInterval(state.timerId);
+        submitAnswers(true);
+      }
+    }
+
+    function requestSubmit() {
+      if (state.submitting) {
+        return;
+      }
+
+      const unanswered =
+        state.exam.questions.length - countAnswered();
+
+      let message = 'Apakah Anda yakin ingin mengirim jawaban?';
+
+      if (unanswered > 0) {
+        message =
+          'Masih ada ' +
+          unanswered +
+          ' soal yang belum dijawab. ' +
+          'Apakah Anda tetap ingin mengirim jawaban?';
+      }
+
+      if (window.confirm(message)) {
+        submitAnswers(false);
+      }
+    }
+
+    function submitAnswers(isAutomatic) {
+      if (state.submitting || !state.exam) {
+        return;
+      }
+
+      state.submitting = true;
+      clearInterval(state.timerId);
+      elements.submitButton.disabled = true;
+
+      showLoading(
+        isAutomatic
+          ? 'Waktu habis. Mengirim jawaban...'
+          : 'Mengirim dan menilai jawaban...'
+      );
+
+      const payload = {
+        sessionId: state.exam.sessionId,
+        answers: state.answers,
+        automatic: Boolean(isAutomatic)
+      };
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          hideLoading();
+
+          if (!response || !response.success) {
+            state.submitting = false;
+            elements.submitButton.disabled = false;
+
+            alert(
+              response && response.message
+                ? response.message
+                : 'Jawaban gagal dikirim.'
+            );
+
+            startTimer();
+            return;
+          }
+
+          clearLocalExamData(state.exam.sessionId);
+          showResult(response);
+        })
+        .withFailureHandler(function (error) {
+          hideLoading();
+          state.submitting = false;
+          elements.submitButton.disabled = false;
+
+          alert(getErrorMessage(error));
+          startTimer();
+        })
+        .submitExam(payload);
+    }
+
+    function showResult(response) {
+      showPage('result');
+
+      elements.resultHeading.textContent =
+        'Jawaban Berhasil Dikirim';
+
+      elements.resultMessage.textContent =
+        'Terima kasih, ' +
+        state.exam.participantName +
+        '. Hasil ujian Anda telah tersimpan.';
+
+      if (!response.showResult) {
+        elements.resultDetails.classList.add('hidden');
+        return;
+      }
+
+      const result = response.result;
+
+      elements.resultDetails.classList.remove('hidden');
+      elements.resultCorrect.textContent = result.correct;
+      elements.resultIncorrect.textContent = result.incorrect;
+      elements.resultUnanswered.textContent = result.unanswered;
+      elements.resultScore.textContent =
+        result.score + '/' + result.maximumScore;
+      elements.resultGrade.textContent = result.grade;
+      elements.resultDuration.textContent = result.duration;
+    }
+
+    function showPage(page) {
+      elements.loginPage.classList.toggle(
+        'hidden',
+        page !== 'login'
+      );
+
+      elements.examPage.classList.toggle(
+        'hidden',
+        page !== 'exam'
+      );
+
+      elements.resultPage.classList.toggle(
+        'hidden',
+        page !== 'result'
+      );
+    }
+
+    function showLoginMessage(message, type) {
+      elements.loginMessage.textContent = message;
+      elements.loginMessage.className =
+        'message ' +
+        (type === 'success'
+          ? 'message-success'
+          : 'message-error');
+    }
+
+    function hideLoginMessage() {
+      elements.loginMessage.textContent = '';
+      elements.loginMessage.className = 'hidden';
+    }
+
+    function showLoading(message) {
+      elements.loadingText.textContent = message || 'Memproses...';
+      elements.loadingOverlay.classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      elements.loadingOverlay.classList.add('hidden');
+    }
+
+    function getStorageKey(sessionId, suffix) {
+      return 'CBT_ENGINE_' + sessionId + '_' + suffix;
+    }
+
+    function saveAnswers() {
+      if (!state.exam) {
+        return;
+      }
+
+      try {
+        localStorage.setItem(
+          getStorageKey(state.exam.sessionId, 'ANSWERS'),
+          JSON.stringify(state.answers)
+        );
+      } catch (error) {
+        console.warn('Jawaban tidak dapat disimpan di browser.', error);
+      }
+    }
+
+    function loadSavedAnswers(sessionId) {
+      try {
+        const value = localStorage.getItem(
+          getStorageKey(sessionId, 'ANSWERS')
+        );
+
+        return value ? JSON.parse(value) : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveDeadline(sessionId, deadline) {
+      try {
+        localStorage.setItem(
+          getStorageKey(sessionId, 'DEADLINE'),
+          String(deadline)
+        );
+      } catch (error) {
+        console.warn('Deadline tidak dapat disimpan.', error);
+      }
+    }
+
+    function getSavedDeadline(sessionId) {
+      try {
+        const value = Number(
+          localStorage.getItem(
+            getStorageKey(sessionId, 'DEADLINE')
+          )
+        );
+
+        return Number.isFinite(value) && value > Date.now()
+          ? value
+          : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function clearLocalExamData(sessionId) {
+      try {
+        localStorage.removeItem(
+          getStorageKey(sessionId, 'ANSWERS')
+        );
+
+        localStorage.removeItem(
+          getStorageKey(sessionId, 'DEADLINE')
+        );
+      } catch (error) {
+        console.warn('Data lokal tidak dapat dibersihkan.', error);
+      }
+    }
+
+    function formatDuration(totalSeconds) {
+      const seconds = Math.max(0, Number(totalSeconds) || 0);
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const remainingSeconds = seconds % 60;
+
+      return [
+        String(hours).padStart(2, '0'),
+        String(minutes).padStart(2, '0'),
+        String(remainingSeconds).padStart(2, '0')
+      ].join(':');
+    }
+
+    function getErrorMessage(error) {
+      if (!error) {
+        return 'Terjadi kesalahan pada sistem.';
+      }
+
+      if (typeof error === 'string') {
+        return error;
+      }
+
+      return error.message || 'Terjadi kesalahan pada sistem.';
+    }
+  </script>
+</body>
+</html>
